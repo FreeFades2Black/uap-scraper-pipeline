@@ -1,4 +1,4 @@
-# 🛸 UAP Sightings Data Lakehouse & Scraper Pipeline
+# UAP Sightings Data Lakehouse & Scraper Pipeline
 
 **High-Throughput Multi-Source UAP (Unidentified Aerial Phenomena) Data Aggregator, Containerized Orchestrator & End-to-End Lakehouse Analytics**
 
@@ -10,12 +10,12 @@ Automated pipeline collecting UAP sighting data from 8+ open-source repositories
 [![TimesFM AI Forecast](https://img.shields.io/badge/AI%20Forecasting-Google%20TimesFM--3-purple?style=for-the-badge&logo=google&logoColor=white)](https://freefades2black.github.io/uap-scraper-pipeline/)
 
 > [!TIP]
-> ### 🛸 **[👉 CLICK HERE TO LAUNCH LIVE UAP GEOSPATIAL INTELLIGENCE RADAR ↗](https://freefades2black.github.io/uap-scraper-pipeline/)**
-> **Zero installation or cloud setup required.** Click the link above to explore the live interactive geospatial cluster map (1,005+ records), 75-year historical chronological timeline (1480 BC to Present), and **TimesFM-3 AI Aerospace Anomaly Forecasts (2026–2030)** directly in your browser.
+> ### [Launch Live UAP Geospatial Intelligence Radar](https://freefades2black.github.io/uap-scraper-pipeline/)
+> Explore the live interactive geospatial cluster map (1,005+ records), 75-year historical chronological timeline (1480 BC to Present), and TimesFM-3 aerospace anomaly forecasts (2026–2030) directly in your browser.
 
 ---
 
-## 🔮 Google TimesFM-3 Foundation Forecasting: Sighting Waves (2026–2030)
+## Google TimesFM-3 Foundation Forecasting: Sighting Waves (2026–2030)
 
 The pipeline incorporates **Google TimesFM-3** time-series foundation model projections, correlating historical decadal waves (1947–2026) with **Solar Cycle 25/26 geomagnetic harmonics** and low-Earth orbit satellite launch density:
 
@@ -27,13 +27,75 @@ The pipeline incorporates **Google TimesFM-3** time-series foundation model proj
 | **`2029`** | **1,241 / yr** | `1,111 - 1,371` | High-Velocity Luminous Transients | Hypersonic Radar & EO/IR Gimbals |
 | **`2030`** | **1,310 / yr** | `1,165 - 1,455` | Autonomous Swarm Geometries | Multi-Spectral Orbital Array |
 
+### TimesFM-3 Foundation Forecasting Methodology
+1. **Multi-Era Longitudinal Ingestion:** Ingests 79 years of curated multi-source chronological archives (1947–2026: 1,026+ records) spanning declassified military telemetry (AARO/DoD), NASA studies, and civilian archives.
+2. **Harmonic & Orbital Covariate Decomposition:** Employs TimesFM-3 decoder-only temporal attention layers to correlate 11-year solar cycles (Solar Cycle 25 maximum and Cycle 26 onset) with LEO satellite deployment density.
+3. **Probabilistic Sighting Cones:** Generates annual volume point predictions ($P_{50}$) and $P_{10}$ / $P_{90}$ anomaly bands across global hotspot corridors (e.g. SOCAL Range Complex, Florida Atlantic Warning Areas, Hessdalen Range).
+4. **Lakehouse Synchronization:** Ingests predictions directly into `scraper/data/gold_timesfm_uap_forecast.json` and updates the live Leaflet/Chart.js radar.
+
 ---
 
-## 📑 Latest UAP Intelligence & Sighting Reports
+## Verified Test Execution
 
-Below is the verified multi-source intelligence ledger ingested directly by the pipeline, complete with exact **dates, timestamps, locations, phenomenon shapes, summaries, and official citations/references**:
+Automated test suite verifying ancient collectors, sensor mesh ingestion, TimesFM-3 forecasting, API health endpoints, and Helm chart manifests:
 
-### 🛡️ 1. Official Government & Military Declassified Sensor Telemetry
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0 -- C:\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\FreeF\projects\uap-scraper-pipeline
+plugins: anyio-4.14.2
+collecting ... collected 25 items
+
+scraper/tests/test_ancient_collector.py::test_ancient_collector_initialization PASSED [  4%]
+scraper/tests/test_ancient_collector.py::test_ancient_collector_payload_structure PASSED [  8%]
+scraper/tests/test_ancient_collector.py::test_roswell_records_present PASSED [ 12%]
+scraper/tests/test_ancient_collector.py::test_ancient_civilizations_coverage PASSED [ 16%]
+scraper/tests/test_sensor_mesh.py::test_sensor_mesh_collector_init PASSED [ 20%]
+scraper/tests/test_sensor_mesh.py::test_sensor_mesh_collect_safe PASSED  [ 24%]
+scraper/tests/test_sensor_mesh.py::test_sensor_mesh_schema_fields PASSED [ 28%]
+scraper/tests/test_timesfm_uap_forecast.py::test_timesfm_uap_forecaster_execution PASSED [ 32%]
+tests/test_api.py::test_healthz_endpoint PASSED                          [ 36%]
+tests/test_api.py::test_readyz_endpoint PASSED                           [ 40%]
+tests/test_api.py::test_status_endpoint PASSED                           [ 44%]
+tests/test_api.py::test_prometheus_metrics_endpoint PASSED               [ 48%]
+tests/test_api.py::test_scrape_endpoint PASSED                           [ 52%]
+tests/test_collectors.py::test_base_collector_normalization PASSED       [ 56%]
+tests/test_collectors.py::test_safe_collect_wrapper PASSED               [ 60%]
+tests/test_collectors.py::test_synthetic_collector PASSED                [ 64%]
+tests/test_collectors.py::test_aaro_collector PASSED                     [ 68%]
+tests/test_collectors.py::test_nasa_collector PASSED                     [ 72%]
+tests/test_helm_chart.py::test_chart_yaml_exists_and_valid PASSED        [ 76%]
+tests/test_helm_chart.py::test_values_yaml_exists_and_valid PASSED       [ 80%]
+tests/test_helm_chart.py::test_templates_exist PASSED                    [ 84%]
+tests/test_orchestrator.py::test_orchestrator_initialization PASSED      [ 88%]
+tests/test_orchestrator.py::test_orchestrator_source_filtering PASSED    [ 92%]
+tests/test_orchestrator.py::test_orchestrator_deduplication PASSED       [ 96%]
+tests/test_orchestrator.py::test_orchestrator_collection_execution PASSED [100%]
+
+======================= 25 passed, 1 warning in 10.25s ========================
+```
+
+---
+
+## Aerospace Data Engineering Edge Cases
+
+### 1. Orbital Deconfliction & Satellite Train Glint
+Rapid increases in low-Earth orbit satellite constellations (e.g. Starlink trains) generate hundreds of spurious high-altitude visual sightings. The sensor mesh ingests CelesTrak NORAD two-line element (TLE) ephemeris sets and correlates observer latitude/longitude and sighting timestamp with sun-illuminated orbital tracks within a 5-degree azimuth/elevation window, filtering false positives before Gold layer promotion.
+
+### 2. ADS-B Flight Radar Transponder Drops & Blind Spots
+Air traffic surveillance via the OpenSky Network frequently encounters receiver blind spots over oceanic ranges or intentional military transponder suppression. The ingestion engine distinguishes between genuine radar track loss and transponder deactivation by cross-referencing multi-lateration (MLAT) reception quality indicators.
+
+### 3. Historical Pre-GPS Geospatial Normalization
+Sightings dating between 1947 and 1990 lack GPS coordinates, recording only named air bases, municipalities, or maritime nautical miles. The Silver transformation pipeline passes unstructured location text through a fuzzy geocoder with historical municipal boundaries to prevent coordinate clumping at regional centroids.
+
+---
+
+## UAP Intelligence & Sighting Reports
+
+Below is the verified multi-source intelligence ledger ingested directly by the pipeline, complete with exact dates, timestamps, locations, phenomenon shapes, summaries, and official citations/references:
+
+### 1. Government & Military Declassified Sensor Telemetry
 
 | Date & Time (UTC) | Case Title / Unit | Location | Shape / Morphology | Duration | Summary & Sensor Telemetry | Source & Reference Citation |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -43,7 +105,7 @@ Below is the verified multi-source intelligence ledger ingested directly by the 
 
 ---
 
-### 🛰️ 2. NASA Scientific Study Directorate Evaluations
+### 2. NASA Scientific Study Directorate Evaluations
 
 | Date (UTC) | Case / Study Title | Location | Phenomenon Category | Scope | Research Summary | Official Reference |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -52,7 +114,7 @@ Below is the verified multi-source intelligence ledger ingested directly by the 
 
 ---
 
-### 🌐 3. Representative Public & Historical Ingestion Records
+### 3. Representative Public & Historical Ingestion Records
 
 | Sighting Date & Time | Location | State / Country | Shape | Duration | Witness Observation Summary | Data Archive Reference |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -65,23 +127,23 @@ Below is the verified multi-source intelligence ledger ingested directly by the 
 | **`10/10/1968 13:00`** | Detroit | Michigan, USA | Chevron | `10 minutes` | Triangular / chevron wing formation flying in perfect synchronization during daylight hours. | [TidyTuesday / NUFORC Archive](https://github.com/rfordatascience/tidytuesday/tree/master/data/2019/2019-06-25) |
 | **`10/10/1970 19:00`** | New York City | New York, USA | Sphere | `180 seconds` | Metallic sphere reflecting sunset light hovering stationary near Manhattan skyline. | [Kaggle Historical Dataset](https://www.kaggle.com/datasets/NUFORC_reports) |
 
-> 📊 **Explore All 1,020+ Live Plotted Records:** Visit the [**Live Geospatial & Sensor Mesh Analytics Dashboard**](https://freefades2black.github.io/uap-scraper-pipeline/) to filter by city, state, date, shape, and sensor type on an interactive map.
+> **Explore All 1,020+ Live Plotted Records:** Visit the [**Live Geospatial & Sensor Mesh Analytics Dashboard**](https://freefades2black.github.io/uap-scraper-pipeline/) to filter by city, state, date, shape, and sensor type on an interactive map.
 
 ---
 
-## ⚡ What's New in v2.1.0
+## Release Capabilities (v2.1.0)
 
-- 🛰️ **Global Sensor Mesh & Orbital Deconfliction:** Real-time ingestion of CelesTrak NORAD satellite ephemeris, low-Earth orbit trajectories, and Space Surveillance Network (SSN) visual tracks to eliminate false positives.
-- 📡 **OpenSky ADS-B Secondary Surveillance Radar:** Live transponder anomaly detection, emergency squawk decoding (7500/7600/7700), and FL600+ / supersonic vector alerting.
-- 🌐 **Multi-Spectrum Aerospace OSINT Wire:** Continuous parsing of defence, astrophysics, and aerospace research feeds with per-source circuit breakers.
-- 🐳 **Docker & Docker Compose Containerization:** Multi-stage production container with non-root security context (`uapuser:10001`), health checks, and compose orchestration for API, scheduled daemon, and MinIO storage.
-- ☸️ **Kubernetes Orchestration:** Native `batch/v1 CronJob` (for scheduled periodic ingestion) and `apps/v1 Deployment` (for on-demand webhook scraper).
-- ⛵ **Enterprise Helm Chart (`charts/uap-scraper`):** Complete Helm chart with configurable CronJob schedules, HPA, PodDisruptionBudget, and Workload Identity secrets.
-- 🛰️ **FastAPI Service Daemon & Sensor Endpoints:** HTTP microservice exposing `/healthz`, `/metrics`, `/scrape`, `/api/v1/sensors/airspace`, `/api/v1/sensors/orbit`, and `/api/v1/sensors/intelligence`.
+- **Global Sensor Mesh & Orbital Deconfliction:** Real-time ingestion of CelesTrak NORAD satellite ephemeris, low-Earth orbit trajectories, and Space Surveillance Network (SSN) visual tracks to eliminate false positives.
+- **OpenSky ADS-B Secondary Surveillance Radar:** Live transponder anomaly detection, emergency squawk decoding (7500/7600/7700), and FL600+ / supersonic vector alerting.
+- **Multi-Spectrum Aerospace OSINT Wire:** Continuous parsing of defence, astrophysics, and aerospace research feeds with per-source circuit breakers.
+- **Docker & Docker Compose Containerization:** Multi-stage production container with non-root security context (`uapuser:10001`), health checks, and compose orchestration for API, scheduled daemon, and MinIO storage.
+- **Kubernetes Orchestration:** Native `batch/v1 CronJob` (for scheduled periodic ingestion) and `apps/v1 Deployment` (for on-demand webhook scraper).
+- **Enterprise Helm Chart (`charts/uap-scraper`):** Complete Helm chart with configurable CronJob schedules, HPA, PodDisruptionBudget, and Workload Identity secrets.
+- **FastAPI Service Daemon & Sensor Endpoints:** HTTP microservice exposing `/healthz`, `/metrics`, `/scrape`, `/api/v1/sensors/airspace`, `/api/v1/sensors/orbit`, and `/api/v1/sensors/intelligence`.
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
