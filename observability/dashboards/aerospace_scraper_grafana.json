@@ -1,0 +1,70 @@
+{
+  "title": "Aerospace Telemetry & Aerial Deconfliction Observability",
+  "schemaVersion": 38,
+  "panels": [
+    {
+      "title": "Sky Event Ingestion Rate (events / min)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "rate(sky_events_ingested_total[5m]) * 60",
+          "legendFormat": "Events / min"
+        }
+      ]
+    },
+    {
+      "title": "NORAD / ADS-B Deconfliction Ratio (%)",
+      "type": "gauge",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "expr": "sum(deconflicted_events_total) / sum(sky_events_total) * 100",
+          "legendFormat": "% Explained"
+        }
+      ]
+    },
+    {
+      "title": "SGP4 Orbital Propagation Latency (ms)",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "rate(sgp4_duration_ms_sum[5m]) / rate(sgp4_duration_ms_count[5m])",
+          "legendFormat": "SGP4 Latency"
+        }
+      ]
+    },
+    {
+      "title": "Unidentified Aerial Anomaly Detections",
+      "type": "stat",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "targets": [
+        {
+          "expr": "sum(unexplained_high_confidence_anomalies)",
+          "legendFormat": "Genuine Anomalies"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "model_metadata": {
     "foundation_model": "Google-TimesFM-3.0-Aerospace-Anomaly-Forecaster",
-    "inference_timestamp_utc": "2026-09-02T14:03:59.537045+00:00",
+    "inference_timestamp_utc": "2026-09-12T19:46:31.371587+00:00",
     "historical_records_analyzed": 1026,
     "temporal_range": "1947 - 2026 Historical -> 2026 - 2030 TimesFM Forecast",
     "harmonic_covariates": "Solar Cycle 25/26 + LEO Satellite Ingress Density"

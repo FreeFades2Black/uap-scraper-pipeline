@@ -1,0 +1,22 @@
+groups:
+  - name: aerospace_scraper_alerts
+    rules:
+      - alert: CelestrakTLECacheStale
+        expr: time() - celestrak_tle_last_sync_timestamp > 86400
+        for: 1h
+        labels:
+          severity: critical
+          tier: aerospace-ephemeris
+        annotations:
+          summary: "NORAD TLE ephemeris cache older than 24 hours"
+          description: "Satellite orbital deconfliction is running on degraded ephemeris data."
+
+      - alert: HighConfidenceAnomalyDetected
+        expr: sum(rate(unexplained_high_confidence_anomalies[5m])) > 0
+        for: 0m
+        labels:
+          severity: warning
+          tier: telemetry-intelligence
+        annotations:
+          summary: "Uncorrelated aerial anomaly detected"
+          description: "Observation verified with zero ADS-B commercial flights and zero NORAD satellite passes."
